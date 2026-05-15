@@ -1,0 +1,64 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    /* Тёмная VMS-тема (Frigate-стиль) */
+    --background: 222 25% 6%;
+    --foreground: 210 35% 93%;
+
+    --card: 222 22% 10%;
+    --card-foreground: 210 35% 93%;
+
+    --popover: 222 22% 10%;
+    --popover-foreground: 210 35% 93%;
+
+    --primary: 213 90% 58%;
+    --primary-foreground: 222 25% 6%;
+
+    --secondary: 217 20% 16%;
+    --secondary-foreground: 210 35% 93%;
+
+    --muted: 217 20% 14%;
+    --muted-foreground: 215 18% 50%;
+
+    --accent: 217 20% 18%;
+    --accent-foreground: 210 35% 93%;
+
+    --destructive: 0 72% 51%;
+    --destructive-foreground: 0 0% 98%;
+
+    --border: 217 18% 18%;
+    --input: 217 18% 14%;
+    --ring: 213 90% 58%;
+
+    --radius: 0.5rem;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply bg-background text-foreground;
+    font-feature-settings: "rlig" 1, "calt" 1;
+  }
+}
+
+/* Кастомный скроллбар под тему */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: hsl(var(--background));
+}
+::-webkit-scrollbar-thumb {
+  background: hsl(var(--border));
+  border-radius: 3px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: hsl(var(--muted-foreground));
+}

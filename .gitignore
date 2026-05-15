@@ -1,0 +1,49 @@
+# Python
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.Python
+*.egg-info/
+dist/
+build/
+.venv/
+venv/
+env/
+
+# Модели YOLO (большие файлы)
+*.pt
+*.onnx
+
+# База данных
+*.db
+*.db-shm
+*.db-wal
+
+# Записи событий
+backend/records/*.mp4
+backend/records/*.jpg
+backend/records/*.avi
+
+# Переменные окружения
+.env
+.env.local
+.env.*.local
+
+# Frontend
+node_modules/
+frontend/dist/
+frontend/.vite/
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# macOS
+.DS_Store
+
+# Логи
+*.log
+logs/
