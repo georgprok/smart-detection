@@ -55,14 +55,33 @@ def get_event(event_id: int, db: Session = Depends(get_db)):
 
 @router.get("/{event_id}/video")
 def get_event_video(event_id: int, db: Session = Depends(get_db)):
+    """Воспроизведение в браузере"""
     event = db.query(EventModel).filter(EventModel.id == event_id).first()
     if not event or not event.video_path:
         raise HTTPException(404, "Видео не найдено")
     path = Path(event.video_path)
     if not path.exists():
         raise HTTPException(404, "Файл видео не найден на диске")
-    return FileResponse(str(path), media_type="video/mp4", filename=path.name)
+    # Без filename - для воспроизведения
+    return FileResponse(str(path), media_type="video/mp4", headers={"Content-Disposition": "inline"})
 
+
+@router.get("/{event_id}/download")
+def download_event_video(event_id: int, db: Session = Depends(get_db)):
+    """Скачивание файла"""
+    event = db.query(EventModel).filter(EventModel.id == event_id).first()
+    if not event or not event.video_path:
+        raise HTTPException(404, "Видео не найдено")
+    path = Path(event.video_path)
+    if not path.exists():
+        raise HTTPException(404, "Файл видео не найден на диске")
+    # С filename - для скачивания
+    return FileResponse(
+        str(path),
+        media_type="video/mp4",
+        filename=path.name,
+        headers={"Content-Disposition": f"attachment; filename={path.name}"}
+    )
 
 @router.get("/{event_id}/thumbnail")
 def get_event_thumbnail(event_id: int, db: Session = Depends(get_db)):

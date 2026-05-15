@@ -146,64 +146,65 @@ export default function Events() {
         </>
       )}
 
-      {/* Диалог просмотра события */}
-      {selected && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/70 backdrop-blur-sm p-4">
-          <div className="w-full max-w-2xl rounded-2xl border border-border bg-card shadow-2xl">
-            {/* Шапка */}
-            <div className="flex items-center justify-between border-b border-border px-5 py-4">
-              <div>
-                <p className="font-medium text-sm">{activeCameraName(selected.camera_id)}</p>
-                <p className="text-xs text-muted-foreground">
-                  {new Date(selected.started_at).toLocaleString("ru")}
-                  {selected.duration_seconds && ` · ${Math.round(selected.duration_seconds)}с`}
-                </p>
-              </div>
-              <div className="flex items-center gap-2">
-                {selected.video_path && (
-                  <a
-                    href={`/api/events/${selected.id}/video`}
-                    download
-                    className="flex items-center gap-1.5 rounded-md border border-border px-3 py-1.5 text-xs hover:bg-accent transition-colors"
-                  >
-                    <Download className="h-3.5 w-3.5" />
-                    Скачать
-                  </a>
-                )}
-                <button
-                  onClick={() => handleDelete(selected)}
-                  className="flex items-center gap-1.5 rounded-md px-3 py-1.5 text-xs text-muted-foreground hover:bg-destructive/10 hover:text-destructive transition-colors"
-                >
-                  <Trash2 className="h-3.5 w-3.5" />
-                  Удалить
-                </button>
-                <button
-                  onClick={() => setSelected(null)}
-                  className="rounded-md p-1.5 text-muted-foreground hover:bg-accent transition-colors"
-                >
-                  <X className="h-4 w-4" />
-                </button>
-              </div>
-            </div>
+{/* Диалог просмотра события */}
+{selected && (
+  <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/70 backdrop-blur-sm p-4">
+    <div className="w-full max-w-2xl rounded-2xl border border-border bg-card shadow-2xl">
+      {/* Шапка */}
+      <div className="flex items-center justify-between border-b border-border px-5 py-4">
+        <div>
+          <p className="font-medium text-sm">{activeCameraName(selected.camera_id)}</p>
+          <p className="text-xs text-muted-foreground">
+            {new Date(selected.started_at).toLocaleString("ru")}
+            {selected.duration_seconds && ` · ${Math.round(selected.duration_seconds)}с`}
+          </p>
+        </div>
+        <div className="flex items-center gap-2">
 
-            {/* Видео */}
-            <div className="p-4">
-              <VideoPlayer eventId={selected.id} />
-            </div>
+          <button
+            onClick={() => handleDelete(selected)}
+            className="flex items-center gap-1.5 rounded-md px-3 py-1.5 text-xs text-muted-foreground hover:bg-destructive/10 hover:text-destructive transition-colors"
+          >
+            <Trash2 className="h-3.5 w-3.5" />
+            Удалить
+          </button>
+          <button
+            onClick={() => setSelected(null)}
+            className="rounded-md p-1.5 text-muted-foreground hover:bg-accent transition-colors"
+          >
+            <X className="h-4 w-4" />
+          </button>
+        </div>
+      </div>
 
-            {/* Классы */}
-            {selected.classes.length > 0 && (
-              <div className="flex flex-wrap gap-1.5 px-5 pb-4">
-                {selected.classes.map((cls) => (
-                  <span key={cls} className="rounded-full bg-primary/10 px-2.5 py-0.5 text-xs text-primary">
-                    {cls}
-                  </span>
-                ))}
-              </div>
-            )}
-          </div>
+      {/* Видео */}
+<div className="p-4 text-center">
+  <p className="text-sm text-muted-foreground">
+    Видеофайл события доступен для скачивания.
+  </p>
+  <a
+    href={`/api/events/${selected.id}/download`}
+    download
+    className="mt-3 inline-flex items-center gap-2 rounded-md bg-primary px-4 py-2 text-sm text-primary-foreground hover:bg-primary/90"
+  >
+    <Download className="h-4 w-4" />
+    Скачать видео
+  </a>
+</div>
+
+      {/* Классы */}
+      {selected.classes.length > 0 && (
+        <div className="flex flex-wrap gap-1.5 px-5 pb-4">
+          {selected.classes.map((cls) => (
+            <span key={cls} className="rounded-full bg-primary/10 px-2.5 py-0.5 text-xs text-primary">
+              {cls}
+            </span>
+          ))}
         </div>
       )}
+    </div>
+  </div>
+ )}
     </div>
   );
 }

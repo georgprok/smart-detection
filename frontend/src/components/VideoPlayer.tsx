@@ -1,5 +1,3 @@
-import { eventVideoUrl } from "@/api/client";
-
 interface VideoPlayerProps {
   eventId: number;
 }
@@ -9,7 +7,7 @@ export default function VideoPlayer({ eventId }: VideoPlayerProps) {
     <video
       controls
       className="w-full rounded-lg bg-black"
-      src={eventVideoUrl(eventId)}
+      src={`/api/events/${eventId}/video`}
     >
       Ваш браузер не поддерживает тег video.
     </video>
