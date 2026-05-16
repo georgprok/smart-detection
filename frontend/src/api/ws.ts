@@ -1,5 +1,3 @@
-// WebSocket клиент с авто-реконнектом
-
 export type WSMessageType =
   | "event_start"
   | "event_end"
@@ -57,7 +55,7 @@ class WSClient {
     this.socket = new WebSocket(WS_URL);
 
     this.socket.onopen = () => {
-      this.reconnectDelay = 1000; // сбрасываем backoff при успешном коннекте
+      this.reconnectDelay = 1000;
     };
 
     this.socket.onmessage = (ev) => {
@@ -72,7 +70,6 @@ class WSClient {
 
     this.socket.onclose = () => {
       if (!this.shouldConnect) return;
-      // Exponential backoff
       setTimeout(() => this._open(), this.reconnectDelay);
       this.reconnectDelay = Math.min(this.reconnectDelay * 2, this.maxDelay);
     };
@@ -88,5 +85,4 @@ class WSClient {
   }
 }
 
-// Синглтон — одно WS-соединение на всё приложение
 export const wsClient = new WSClient();

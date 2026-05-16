@@ -1,4 +1,3 @@
-"""Загрузка и валидация конфигурации из YAML."""
 from dataclasses import dataclass, field
 from pathlib import Path
 from typing import List, Tuple, Union
@@ -9,7 +8,7 @@ import yaml
 class CameraConfig:
     id: str
     name: str
-    source: Union[int, str]        # 0 для вебки или RTSP URL
+    source: Union[int, str]
     enabled: bool = True
 
     target_classes: List[str] = field(default_factory=lambda: ["person"])
@@ -21,13 +20,12 @@ class CameraConfig:
     record_seconds_after: int = 10
     prebuffer_seconds: int = 3
 
-    # Каждая ROI: (x, y, w, h) в относительных координатах 0..1
     rois: List[Tuple[float, float, float, float]] = field(default_factory=list)
 
 
 @dataclass
 class AppConfig:
-    model: str = "yolo11s.pt"
+    model: str = "yolo26s.pt"
     output_dir: Path = field(default_factory=lambda: Path("records"))
     frame_width: int = 960
     db_path: str = "app.db"
@@ -37,7 +35,6 @@ class AppConfig:
 
 
 def load_config(path: str = "config.yaml") -> AppConfig:
-    """Читает YAML и возвращает структурированный конфиг."""
     with open(path, "r", encoding="utf-8") as f:
         raw = yaml.safe_load(f)
 
@@ -59,7 +56,7 @@ def load_config(path: str = "config.yaml") -> AppConfig:
         ))
 
     return AppConfig(
-        model=raw.get("model", "yolo11s.pt"),
+        model=raw.get("model", "yolo26s.pt"),
         output_dir=Path(raw.get("output_dir", "records")),
         frame_width=raw.get("frame_width", 960),
         db_path=raw.get("db_path", "app.db"),

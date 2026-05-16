@@ -1,10 +1,3 @@
-"""Точка входа — запускает FastAPI через uvicorn.
-
-Запуск:
-    python main.py
-    python main.py --config my_config.yaml
-    python main.py --host 0.0.0.0 --port 8080
-"""
 import argparse
 import uvicorn
 
@@ -12,10 +5,10 @@ from core.config import load_config
 
 
 def parse_args():
-    p = argparse.ArgumentParser(description="SENTINEL.VMS — умная видеозапись")
-    p.add_argument("--config", default="config.yaml", help="путь к YAML-конфигу")
-    p.add_argument("--host", default=None, help="адрес для прослушивания")
-    p.add_argument("--port", type=int, default=None, help="порт")
+    p = argparse.ArgumentParser(description="SENTINEL.VMS")
+    p.add_argument("--config", default="config.yaml")
+    p.add_argument("--host", default=None)
+    p.add_argument("--port", type=int, default=None)
     return p.parse_args()
 
 

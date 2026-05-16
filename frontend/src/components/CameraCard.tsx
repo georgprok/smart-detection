@@ -21,7 +21,6 @@ export default function CameraCard({ camera, className }: CameraCardProps) {
       )}
       onClick={() => navigate(`/cameras/${camera.id}`)}
     >
-      {/* Превью */}
       <div className="relative aspect-video bg-zinc-900">
         {camera.is_running ? (
           <img
@@ -35,12 +34,10 @@ export default function CameraCard({ camera, className }: CameraCardProps) {
           </div>
         )}
 
-        {/* Бейдж поверх превью */}
         <div className="absolute top-2 left-2">
           <LiveBadge isLive={camera.is_running} />
         </div>
 
-        {/* Кнопка настроек — появляется при ховере */}
         <button
           className={cn(
             "absolute top-2 right-2 rounded-md bg-black/60 p-1.5 opacity-0 transition-opacity",
@@ -55,7 +52,6 @@ export default function CameraCard({ camera, className }: CameraCardProps) {
         </button>
       </div>
 
-      {/* Инфо */}
       <div className="flex items-center justify-between px-3 py-2.5">
         <div className="min-w-0">
           <p className="truncate text-sm font-medium text-foreground">{camera.name}</p>

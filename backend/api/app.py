@@ -1,4 +1,3 @@
-"""FastAPI приложение: CORS, роуты, lifecycle."""
 import asyncio
 
 from fastapi import FastAPI
@@ -12,7 +11,6 @@ from api.routes.stream import router as stream_router
 from api.routes.ws import router as ws_router, set_event_loop, broadcast_from_thread
 from core.config import load_config
 
-# Грузим конфиг один раз при импорте модуля
 app_cfg = load_config("config.yaml")
 
 app = FastAPI(title="SENTINEL.VMS", version="1.0.0")

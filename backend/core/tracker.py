@@ -1,4 +1,3 @@
-"""ByteTrack трекинг через ultralytics .track()."""
 from typing import List
 import numpy as np
 
@@ -6,13 +5,10 @@ from core.detector import Detector, Detection
 
 
 class ObjectTracker:
-    """Обёртка над ByteTrack — добавляет track_id к детекциям."""
-
     def __init__(self, detector: Detector):
         self.detector = detector
 
     def track(self, frame: np.ndarray) -> List[Detection]:
-        """Прогоняет трекер, возвращает детекции с заполненным track_id."""
         results = self.detector.model.track(
             frame,
             persist=True,

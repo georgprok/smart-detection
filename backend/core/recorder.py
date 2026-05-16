@@ -1,4 +1,3 @@
-"""Запись событий в mp4-файлы + thumbnail."""
 import time
 from pathlib import Path
 from typing import List, Optional, Tuple
@@ -7,13 +6,6 @@ import numpy as np
 
 
 class EventRecorder:
-    """Управляет записью одного события.
-
-    start() → (video_path, thumb_path)
-    write() → пишет кадры
-    stop()  → (video_path, duration_seconds)
-    """
-
     def __init__(self, output_dir: Path, camera_id: str, fps: float):
         self.output_dir = Path(output_dir)
         self.output_dir.mkdir(exist_ok=True, parents=True)
@@ -33,7 +25,6 @@ class EventRecorder:
         prebuffer_frames: List[np.ndarray],
         frame_shape: tuple,
     ) -> Tuple[Path, Optional[Path]]:
-        """Создаёт mp4 файл, пишет pre-buffer. Возвращает (видео, thumbnail)."""
         ts = time.strftime("%Y%m%d_%H%M%S")
         path = self.output_dir / f"{self.camera_id}_event_{ts}.mp4"
 
@@ -44,7 +35,6 @@ class EventRecorder:
         for frame in prebuffer_frames:
             self.writer.write(frame)
 
-        # Thumbnail = последний кадр pre-buffer'а (момент прямо перед событием)
         self.thumb_path = None
         if prebuffer_frames:
             thumb_path = path.with_suffix(".jpg")
@@ -60,7 +50,6 @@ class EventRecorder:
             self.writer.write(frame)
 
     def stop(self) -> Tuple[Optional[Path], float]:
-        """Закрывает файл. Возвращает (путь, длительность в секундах)."""
         if self.writer is None:
             return None, 0.0
 

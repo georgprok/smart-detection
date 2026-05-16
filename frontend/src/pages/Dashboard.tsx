@@ -23,7 +23,6 @@ export default function Dashboard() {
 
   useEffect(() => {
     load();
-    // Обновляем статус камер каждые 10 секунд
     const interval = setInterval(load, 10_000);
     return () => clearInterval(interval);
   }, []);

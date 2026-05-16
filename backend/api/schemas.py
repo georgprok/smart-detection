@@ -1,17 +1,13 @@
-"""Pydantic схемы для API."""
 from __future__ import annotations
 from datetime import datetime
 from typing import List, Optional
 from pydantic import BaseModel, ConfigDict
 
 
-# ─── Камеры ────────────────────────────────────────────────
-
-
 class CameraIn(BaseModel):
     id: str
     name: str
-    source: str                         # "0" для вебки или RTSP URL
+    source: str
     enabled: bool = True
     target_classes: List[str] = ["person"]
     ignore_classes: List[str] = []
@@ -19,11 +15,10 @@ class CameraIn(BaseModel):
     min_motion_area: int = 900
     record_seconds_after: int = 10
     prebuffer_seconds: int = 3
-    rois: List[List[float]] = []        # [[x, y, w, h], ...]
+    rois: List[List[float]] = []
 
 
 class CameraUpdate(BaseModel):
-    """Все поля опциональны — обновляем только то, что передали."""
     name: Optional[str] = None
     source: Optional[str] = None
     enabled: Optional[bool] = None
@@ -52,10 +47,7 @@ class CameraOut(BaseModel):
     rois: List[List[float]]
     created_at: datetime
     updated_at: datetime
-    is_running: bool = False            # статус пайплайна, не хранится в БД
-
-
-# ─── События ───────────────────────────────────────────────
+    is_running: bool = False
 
 
 class EventOut(BaseModel):
@@ -72,9 +64,6 @@ class EventOut(BaseModel):
     created_at: datetime
 
 
-# ─── Утилиты ───────────────────────────────────────────────
-
-
 class ConnectionTestIn(BaseModel):
     source: str
 
@@ -82,4 +71,4 @@ class ConnectionTestIn(BaseModel):
 class ConnectionTestResult(BaseModel):
     success: bool
     error: Optional[str] = None
-    snapshot_b64: Optional[str] = None  # base64 JPEG превью
+    snapshot_b64: Optional[str] = None

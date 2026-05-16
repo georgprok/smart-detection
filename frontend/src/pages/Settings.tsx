@@ -17,7 +17,7 @@ export default function SettingsPage() {
         <div className="grid grid-cols-2 gap-x-8 gap-y-2 text-sm">
           {[
             ["Версия", "1.0.0 MVP"],
-            ["Модель детекции", "YOLO11s"],
+            ["Модель детекции", "YOLO26s"],
             ["Трекер", "ByteTrack"],
             ["Транспорт превью", "MJPEG"],
             ["База данных", "SQLite"],

@@ -1,4 +1,3 @@
-"""Обёртка над YOLO с фильтрацией по классам и confidence."""
 from dataclasses import dataclass
 from typing import List, Set, Tuple
 import numpy as np
@@ -8,17 +7,16 @@ from ultralytics import YOLO
 
 @dataclass
 class Detection:
-    """Одна детекция объекта в кадре."""
     label: str
     confidence: float
-    bbox: Tuple[float, float, float, float]  # (x1, y1, x2, y2)
-    track_id: int = -1  # будет заполнено на этапе 2 (трекинг)
+    bbox: Tuple[float, float, float, float]
+    track_id: int = -1
 
 
 class Detector:
     def __init__(
         self,
-        model_path: str = "yolov8s.pt",
+        model_path: str = "yolo26s.pt",
         target_classes: Set[str] = None,
         ignore_classes: Set[str] = None,
         min_confidence: float = 0.35,
@@ -29,7 +27,6 @@ class Detector:
         self.min_confidence = min_confidence
 
     def detect(self, frame: np.ndarray) -> List[Detection]:
-        """Прогоняет YOLO, отфильтровывает по target/ignore классам."""
         results = self.model.predict(frame, verbose=False, conf=self.min_confidence)
 
         detections: List[Detection] = []

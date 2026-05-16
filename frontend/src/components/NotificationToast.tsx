@@ -7,7 +7,6 @@ import type { WSMessage } from "@/api/ws";
 import { listCameras, eventThumbnailUrl } from "@/api/client";
 import type { Camera } from "@/api/client";
 
-// Компонент не рендерит разметку — только слушает WS и вызывает sonner toast
 export default function NotificationToast() {
   const navigate = useNavigate();
 

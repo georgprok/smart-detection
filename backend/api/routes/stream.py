@@ -1,4 +1,3 @@
-"""MJPEG live-поток и одиночный снапшот."""
 import asyncio
 
 from fastapi import APIRouter, HTTPException
@@ -10,7 +9,6 @@ router = APIRouter(prefix="/api/cameras", tags=["stream"])
 
 
 async def _mjpeg_generator(camera_id: str):
-    """Генерирует multipart/x-mixed-replace кадры."""
     manager = CameraManager()
     while True:
         pipeline = manager.get_pipeline(camera_id)
@@ -26,12 +24,11 @@ async def _mjpeg_generator(camera_id: str):
                 + b"\r\n"
             )
 
-        await asyncio.sleep(0.04)   # ~25 fps
+        await asyncio.sleep(0.04)
 
 
 @router.get("/{camera_id}/stream.mjpg")
 async def mjpeg_stream(camera_id: str):
-    """Live MJPEG поток с оверлеями детекций и ROI."""
     if not CameraManager().get_pipeline(camera_id):
         raise HTTPException(404, "Камера не запущена")
 
@@ -43,7 +40,6 @@ async def mjpeg_stream(camera_id: str):
 
 @router.get("/{camera_id}/snapshot.jpg")
 async def snapshot(camera_id: str):
-    """Один кадр в JPEG."""
     pipeline = CameraManager().get_pipeline(camera_id)
     if not pipeline:
         raise HTTPException(404, "Камера не запущена")

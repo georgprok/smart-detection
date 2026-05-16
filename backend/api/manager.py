@@ -1,4 +1,3 @@
-"""Управление пайплайнами камер — запуск, остановка, перезапуск."""
 import threading
 from datetime import datetime
 from pathlib import Path
@@ -11,8 +10,6 @@ from core.pipeline import CameraPipeline
 
 
 class CameraManager:
-    """Singleton-менеджер всех активных камер."""
-
     _instance = None
     _lock = threading.Lock()
 
@@ -37,8 +34,6 @@ class CameraManager:
     def configure(self, app_cfg: AppConfig, broadcast_fn: Optional[Callable] = None):
         self.app_cfg = app_cfg
         self._broadcast_fn = broadcast_fn
-
-    # ── Управление пайплайнами ─────────────────────────────
 
     def start_all_enabled(self):
         session = db.SessionLocal()
@@ -80,7 +75,6 @@ class CameraManager:
             thread.join(timeout=10)
 
     def reload_camera(self, camera_id: str):
-        """Перезапуск камеры после изменения настроек."""
         self.stop_camera(camera_id)
         session = db.SessionLocal()
         try:
@@ -100,8 +94,6 @@ class CameraManager:
         for cam_id in list(self.pipelines.keys()):
             self.stop_camera(cam_id)
 
-    # ── Колбэки от пайплайнов ──────────────────────────────
-
     def _on_event_start(
         self,
         camera_id: str,
@@ -109,7 +101,6 @@ class CameraManager:
         thumb_path: Optional[Path],
         detections: list,
     ):
-        """Вызывается из потока пайплайна при старте записи."""
         session = db.SessionLocal()
         try:
             classes = sorted({d.label for d in detections})
@@ -140,10 +131,8 @@ class CameraManager:
         duration: float,
         classes: list,
     ):
-        """Вызывается из потока пайплайна при окончании записи."""
         session = db.SessionLocal()
         try:
-            # Последнее незакрытое событие этой камеры
             event = (
                 session.query(EventModel)
                 .filter(
@@ -174,8 +163,6 @@ class CameraManager:
     def _broadcast(self, message: dict):
         if self._broadcast_fn:
             self._broadcast_fn(message)
-
-    # ── Конвертация ORM → CameraConfig ─────────────────────
 
     def _to_camera_config(self, cam: CameraModel) -> CameraConfig:
         source_str = str(cam.source)

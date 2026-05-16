@@ -1,4 +1,3 @@
-"""Оркестратор одной камеры — работает в отдельном потоке для API."""
 import threading
 import time
 from typing import Callable, List, Optional
@@ -26,7 +25,6 @@ class CameraPipeline:
         on_event_stop: Optional[Callable] = None,
     ):
         self.cfg = cfg
-        # Колбэки для записи событий в БД (реализованы в CameraManager)
         self.on_event_start = on_event_start or (lambda *a: None)
         self.on_event_stop = on_event_stop or (lambda *a: None)
 
@@ -58,7 +56,6 @@ class CameraPipeline:
         self._classes_seen: set = set()
 
     def run(self):
-        """Главный цикл. Запускается через threading.Thread."""
         print(f"[{self.cfg.id}] старт | источник: {self.cfg.source} | fps: {self.camera.fps:.1f}")
         try:
             while not self._stop_event.is_set():
@@ -79,17 +76,11 @@ class CameraPipeline:
             print(f"[{self.cfg.id}] остановлен")
 
     def stop(self):
-        """Сигнал на завершение цикла."""
         self._stop_event.set()
 
     def get_latest_frame(self) -> Optional[bytes]:
-        """Последний JPEG кадр с оверлеями — для MJPEG стрима."""
         with self._jpeg_lock:
             return self._latest_jpeg
-
-    # ──────────────────────────────────────────────────────────
-    # Внутренняя логика
-    # ──────────────────────────────────────────────────────────
 
     def _process_frame(self, frame: np.ndarray, display: np.ndarray):
         mask, motion_regions = self.motion.process(frame)

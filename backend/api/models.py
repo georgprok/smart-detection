@@ -1,4 +1,3 @@
-"""SQLAlchemy ORM модели."""
 from datetime import datetime
 from sqlalchemy import Column, String, Boolean, Float, Integer, JSON, DateTime
 from api.db import Base
@@ -9,7 +8,7 @@ class Camera(Base):
 
     id = Column(String, primary_key=True)
     name = Column(String, nullable=False)
-    source = Column(String, nullable=False)     # "0" для вебки или RTSP URL
+    source = Column(String, nullable=False)
     enabled = Column(Boolean, default=True)
 
     target_classes = Column(JSON, default=list)
@@ -20,7 +19,6 @@ class Camera(Base):
     record_seconds_after = Column(Integer, default=10)
     prebuffer_seconds = Column(Integer, default=3)
 
-    # Список зон: [[x, y, w, h], ...] в относительных координатах 0..1
     rois = Column(JSON, default=list)
 
     created_at = Column(DateTime, default=datetime.utcnow)
@@ -37,7 +35,7 @@ class Event(Base):
     ended_at = Column(DateTime, nullable=True)
     duration_seconds = Column(Float, nullable=True)
 
-    classes = Column(JSON, default=list)        # ["person", "cat"]
+    classes = Column(JSON, default=list)
     video_path = Column(String, nullable=True)
     thumbnail_path = Column(String, nullable=True)
 

@@ -15,7 +15,6 @@ export default function CameraSetup() {
   const [loading, setLoading] = useState(true);
   const [saving, setSaving] = useState(false);
 
-  // Локальное состояние формы
   const [rois, setRois] = useState<ROITuple[]>([]);
   const [targetClasses, setTargetClasses] = useState<string[]>([]);
   const [confidence, setConfidence] = useState(0.35);

@@ -4,8 +4,6 @@ const api = axios.create({
   baseURL: import.meta.env.VITE_API_URL ?? "http://localhost:8000",
 });
 
-// ─── Типы ─────────────────────────────────────────────────
-
 export interface ROI {
   x: number;
   y: number;
@@ -24,7 +22,7 @@ export interface Camera {
   min_motion_area: number;
   record_seconds_after: number;
   prebuffer_seconds: number;
-  rois: [number, number, number, number][];   // [x, y, w, h][]
+  rois: [number, number, number, number][];
   created_at: string;
   updated_at: string;
   is_running: boolean;
@@ -84,8 +82,6 @@ export interface EventsFilter {
   offset?: number;
 }
 
-// ─── Камеры ───────────────────────────────────────────────
-
 export const listCameras = () =>
   api.get<Camera[]>("/api/cameras").then((r: { data: Camera[] }) => r.data);
 
@@ -112,8 +108,6 @@ export const startCamera = (id: string) =>
 export const stopCamera = (id: string) =>
   api.post<Camera>(`/api/cameras/${id}/stop`).then((r: { data: Camera }) => r.data);
 
-// ─── События ──────────────────────────────────────────────
-
 export const listEvents = (filter: EventsFilter = {}) =>
   api.get<Event[]>("/api/events", { params: filter }).then((r: { data: Event[] }) => r.data);
 
@@ -128,8 +122,6 @@ export const eventVideoUrl = (id: number) =>
 
 export const eventThumbnailUrl = (id: number) =>
   `/api/events/${id}/thumbnail`;
-
-// ─── Стримы ───────────────────────────────────────────────
 
 export const cameraStreamUrl = (id: string) =>
   `/api/cameras/${id}/stream.mjpg`;

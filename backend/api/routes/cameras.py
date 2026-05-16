@@ -1,4 +1,3 @@
-"""CRUD камер + тест подключения."""
 import base64
 from datetime import datetime
 from typing import List
@@ -14,7 +13,6 @@ from api.manager import CameraManager
 
 router = APIRouter(prefix="/api/cameras", tags=["cameras"])
 
-# Поля, изменение которых требует перезапуска пайплайна
 _RELOAD_FIELDS = {
     "source", "target_classes", "ignore_classes",
     "min_confidence", "min_motion_area", "prebuffer_seconds", "rois",
@@ -35,7 +33,6 @@ def list_cameras(db: Session = Depends(get_db)):
 
 @router.post("/test", response_model=ConnectionTestResult)
 def test_connection(data: ConnectionTestIn):
-    """Проверяет, открывается ли источник, возвращает снапшот."""
     source_str = str(data.source)
     src = int(source_str) if source_str.isdigit() else source_str
 

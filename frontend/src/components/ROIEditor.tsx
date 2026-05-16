@@ -1,7 +1,6 @@
 import React, { useRef, useState, useCallback, useEffect } from "react";
 import { cn } from "@/lib/utils";
 
-// ROI в относительных координатах [x, y, w, h] 0..1
 export type ROITuple = [number, number, number, number];
 
 interface DrawState {
@@ -12,12 +11,12 @@ interface DrawState {
 }
 
 interface ROIEditorProps {
-  imageUrl: string;                          // MJPEG stream URL
+  imageUrl: string;
   initialRois: ROITuple[];
   onChange: (rois: ROITuple[]) => void;
 }
 
-const MIN_SIZE = 0.02;  // минимальный размер ROI в долях кадра
+const MIN_SIZE = 0.02;
 
 export default function ROIEditor({ imageUrl, initialRois, onChange }: ROIEditorProps) {
   const containerRef = useRef<HTMLDivElement>(null);
@@ -25,7 +24,6 @@ export default function ROIEditor({ imageUrl, initialRois, onChange }: ROIEditor
   const [selectedIdx, setSelectedIdx] = useState<number | null>(null);
   const [drawing, setDrawing] = useState<DrawState | null>(null);
 
-  // Синхронизируем если initialRois изменились снаружи
   useEffect(() => {
     setRois(initialRois);
   }, [JSON.stringify(initialRois)]);
@@ -84,7 +82,6 @@ export default function ROIEditor({ imageUrl, initialRois, onChange }: ROIEditor
     [rois, onChange]
   );
 
-  // Текущий прямоугольник пока рисуем
   const preview = drawing
     ? {
         x: Math.min(drawing.startX, drawing.currentX),
@@ -105,7 +102,6 @@ export default function ROIEditor({ imageUrl, initialRois, onChange }: ROIEditor
         onMouseUp={handleMouseUp}
         onMouseLeave={handleMouseUp}
       >
-        {/* MJPEG превью */}
         <img
           src={imageUrl}
           className="h-full w-full object-cover pointer-events-none"
@@ -113,7 +109,6 @@ export default function ROIEditor({ imageUrl, initialRois, onChange }: ROIEditor
           draggable={false}
         />
 
-        {/* Подсказка когда зон нет */}
         {rois.length === 0 && !drawing && (
           <div className="absolute inset-0 flex items-center justify-center pointer-events-none">
             <div className="rounded-lg bg-black/50 px-4 py-2 text-center text-sm text-zinc-300 backdrop-blur-sm">
@@ -122,7 +117,6 @@ export default function ROIEditor({ imageUrl, initialRois, onChange }: ROIEditor
           </div>
         )}
 
-        {/* Существующие ROI */}
         {rois.map((roi, idx) => (
           <div
             key={idx}
@@ -143,7 +137,6 @@ export default function ROIEditor({ imageUrl, initialRois, onChange }: ROIEditor
               setSelectedIdx(selectedIdx === idx ? null : idx);
             }}
           >
-            {/* Угловые маркеры */}
             {[
               "top-0 left-0 -translate-x-1/2 -translate-y-1/2",
               "top-0 right-0 translate-x-1/2 -translate-y-1/2",
@@ -156,7 +149,6 @@ export default function ROIEditor({ imageUrl, initialRois, onChange }: ROIEditor
               />
             ))}
 
-            {/* Кнопка удаления */}
             {selectedIdx === idx && (
               <button
                 className="absolute -top-3 -right-3 flex h-5 w-5 items-center justify-center rounded-full bg-red-500 text-white text-xs leading-none hover:bg-red-600 z-10"
@@ -167,14 +159,12 @@ export default function ROIEditor({ imageUrl, initialRois, onChange }: ROIEditor
               </button>
             )}
 
-            {/* Номер зоны */}
             <span className="absolute top-1 left-1 text-xs font-bold text-yellow-400 leading-none">
               {idx + 1}
             </span>
           </div>
         ))}
 
-        {/* Прямоугольник в процессе рисования */}
         {preview && preview.w > 0.005 && preview.h > 0.005 && (
           <div
             className="absolute border-2 border-dashed border-white/80 bg-white/5 pointer-events-none"
@@ -188,7 +178,6 @@ export default function ROIEditor({ imageUrl, initialRois, onChange }: ROIEditor
         )}
       </div>
 
-      {/* Список зон */}
       {rois.length > 0 && (
         <div className="flex flex-wrap gap-2">
           {rois.map((roi, idx) => (
