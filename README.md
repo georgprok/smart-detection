@@ -4,6 +4,9 @@
 
 Аналог [Frigate](https://frigate.video/) / Shinobi, но компактнее и без лишней сложности. Создан как студенческий проект в МИЭМ НИУ ВШЭ.
 
+Документация разработчика находится в файле `DEVELOPER.md`  
+Документация пользователя находится в файле `USER_GUIDE.md`
+
 ---
 
 ## Как это работает
@@ -19,11 +22,11 @@
 
 ## Стек технологий
 
-| Слой | Технологии |
-| ---- | ---------- |
-| Backend | Python 3.11, FastAPI, SQLite (SQLAlchemy), OpenCV, YOLO11 (Ultralytics) |
-| Frontend | React 18, TypeScript, Vite, Tailwind CSS, shadcn/ui |
-| Деплой | Docker, docker-compose |
+| Слой     | Технологии                                                              |
+| -------- | ----------------------------------------------------------------------- |
+| Backend  | Python 3.11, FastAPI, SQLite (SQLAlchemy), OpenCV, YOLO11 (Ultralytics) |
+| Frontend | React 18, TypeScript, Vite, Tailwind CSS, shadcn/ui                     |
+| Деплой   | Docker, docker-compose                                                  |
 
 ---
 
